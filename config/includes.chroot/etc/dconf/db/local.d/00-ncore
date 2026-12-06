@@ -1,0 +1,14 @@
+[net/launchpad/plank/docks/dock1]
+theme='Transparent'
+position='bottom'
+alignment='center'
+hide-mode='intelligent'
+icon-size=44
+zoom-enabled=true
+zoom-percent=125
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+gtk-theme='Ncore-Navy'
+icon-theme='Papirus-Dark'
+font-name='Inter 10'

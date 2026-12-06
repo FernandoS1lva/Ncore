@@ -1,0 +1,19 @@
+#!/bin/sh
+# Marca visual do instalador Calamares (copia o branding "debian" para "ncore").
+SRC=/usr/share/calamares/branding/debian
+DST=/usr/share/calamares/branding/ncore
+if [ -d "$SRC" ]; then
+  cp -a "$SRC" "$DST"
+  sed -i -e 's#Debian GNU/Linux#Ncore#g' -e 's/Debian/Ncore/g' "$DST/branding.desc" || true
+  sed -i -E \
+    -e 's/^(\s*sidebarBackground:).*/\1 "#0b1a3a"/' \
+    -e 's/^(\s*sidebarText:).*/\1 "#e6ecff"/' \
+    -e 's/^(\s*sidebarTextSelect:).*/\1 "#4c9bff"/' \
+    "$DST/branding.desc" || true
+  cp /usr/share/ncore/logo-256.png "$DST/logo.png" 2>/dev/null || true
+  sed -i 's/^branding:.*/branding: ncore/' /etc/calamares/settings.conf || true
+fi
+# esconde o atalho "Instalar Debian"; o da Ncore aparece so na sessao Live
+f=/usr/share/applications/calamares-install-debian.desktop
+[ -f "$f" ] && sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$f"
+exit 0

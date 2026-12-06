@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+lb config noauto \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --debian-installer none \
+  --apt-recommends false \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux,grub-efi" \
+  --iso-application "Ncore" \
+  --iso-publisher "Projeto Ncore" \
+  --iso-volume "Ncore 1.0" \
+  --image-name "ncore" \
+  --linux-flavours amd64 \
+  --memtest none \
+  --bootappend-live "boot=live components quiet splash hostname=ncore username=ncore locales=pt_BR.UTF-8 keyboard-layouts=br timezone=America/Belem" \
+  "${@}"

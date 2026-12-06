@@ -1,0 +1,40 @@
+#!/bin/sh
+set -e
+
+# --- identidade (divert protege contra o base-files sobrescrever) ---
+dpkg-divert --local --rename --divert /usr/lib/os-release.debian --add /usr/lib/os-release
+cat > /usr/lib/os-release <<'OSR'
+PRETTY_NAME="Ncore 1.0"
+NAME="Ncore"
+VERSION_ID="1.0"
+VERSION="1.0 (Azul)"
+VERSION_CODENAME=trixie
+ID=ncore
+ID_LIKE=debian
+OSR
+ln -sf ../usr/lib/os-release /etc/os-release
+echo ncore > /etc/hostname
+
+# --- idioma / teclado padrao (Brasil) ---
+sed -i 's/^# *pt_BR.UTF-8/pt_BR.UTF-8/' /etc/locale.gen
+locale-gen || true
+update-locale LANG=pt_BR.UTF-8 || true
+printf 'XKBMODEL="pc105"\nXKBLAYOUT="br"\nXKBVARIANT=""\nXKBOPTIONS=""\n' > /etc/default/keyboard
+
+# --- configuracoes do dconf (Plank, modo escuro) ---
+dconf update || true
+
+# --- boot ---
+plymouth-set-default-theme -R ncore || true
+
+# --- servicos: so o que ajuda num notebook de 2 GB ---
+systemctl set-default graphical.target
+for s in lightdm NetworkManager bluetooth earlyoom zramswap tlp acpid ufw; do
+  systemctl enable "$s" 2>/dev/null || true
+done
+systemctl disable cups-browsed 2>/dev/null || true
+
+# --- Flatpak/Flathub (lojas extras de apps) ---
+flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || true
+
+fc-cache -f || true

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Ncore Live
+Exec=/usr/local/bin/ncore-live-setup
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

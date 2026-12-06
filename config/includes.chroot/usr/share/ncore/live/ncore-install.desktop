@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Ncore
+Comment=Instalar a Ncore neste computador
+Exec=sudo -E calamares
+Icon=ncore-logo
+Terminal=false
+Categories=System;

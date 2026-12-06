@@ -1,0 +1,23 @@
+#!/bin/bash
+# Uso: ncore-tema [navy|ocean|midnight]   (sem argumento abre um seletor)
+escolha="$1"
+if [ -z "$escolha" ]; then
+  escolha=$(zenity --list --title="Temas Ncore" --text="Escolha o visual do seu sistema" \
+    --column="Tema" --column="Descrição" \
+    navy "Navy – azul escuro clássico (padrão)" \
+    ocean "Ocean – azul petróleo" \
+    midnight "Midnight – azul quase preto" \
+    --height=300 --width=420) || exit 0
+fi
+case "$escolha" in
+  navy)     T=Ncore-Navy;     W=ncore-navy ;;
+  ocean)    T=Ncore-Ocean;    W=ncore-ocean ;;
+  midnight) T=Ncore-Midnight; W=ncore-midnight ;;
+  *) echo "Tema desconhecido: $escolha (use navy, ocean ou midnight)"; exit 1 ;;
+esac
+xfconf-query -c xsettings -p /Net/ThemeName --create -t string -s "$T"
+xfconf-query -c xfwm4 -p /general/theme --create -t string -s "$T"
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep 'last-image$'); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "/usr/share/backgrounds/ncore/$W.png"
+done
+notify-send "Ncore" "Tema $T aplicado" 2>/dev/null || true

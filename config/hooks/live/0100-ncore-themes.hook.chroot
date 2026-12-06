@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+python3 /usr/local/lib/ncore/build-themes.py
+gtk-update-icon-cache -f /usr/share/icons/hicolor || true

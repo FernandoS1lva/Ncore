@@ -1,0 +1,7 @@
+#!/bin/sh
+# Roda no login; so faz algo quando o sistema foi iniciado como Live (pendrive/ISO).
+grep -qw "boot=live" /proc/cmdline || exit 0
+mkdir -p "$HOME/Desktop"
+cp /usr/share/ncore/live/ncore-install.desktop "$HOME/Desktop/"
+chmod +x "$HOME/Desktop/ncore-install.desktop"
+gio set "$HOME/Desktop/ncore-install.desktop" metadata::trusted true 2>/dev/null || true

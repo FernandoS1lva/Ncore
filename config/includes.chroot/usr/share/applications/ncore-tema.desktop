@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Temas Ncore
+Comment=Trocar entre Navy, Ocean e Midnight
+Exec=ncore-tema
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
